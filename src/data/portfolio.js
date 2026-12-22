@@ -96,6 +96,7 @@ export const portfolio = {
   projects: [
     {
       slug: "expense-tracker",
+      featured: true,
       aliases: ["expense", "tracker", "daily expense tracker"],
       name: "Daily Expense Tracker",
       category: "Automation",
@@ -313,19 +314,9 @@ export const portfolio = {
       description:
         "Demonstrates expertise in machine learning and data science on OCI.",
       issuer: "Oracle University",
+      issuerGroups: ["Oracle"],
       year: 2025,
       cardTitle: "OCI Data Science Professional",
-    },
-    {
-      slug: "android-internship",
-      aliases: ["android", "android developer virtual internship"],
-      name: "Android Developer Virtual Internship",
-      image: "/android.jpg",
-      description:
-        "Practical experience in building robust Android applications. EduSkills × AICTE, supported by Google for Developers, Jul–Sep 2025.",
-      issuer: "EduSkills × AICTE",
-      year: 2025,
-      cardTitle: "Android Developer Internship",
     },
     {
       slug: "oracle-devops",
@@ -335,8 +326,21 @@ export const portfolio = {
       description:
         "Proficiency in implementing CI/CD pipelines and DevOps practices on OCI.",
       issuer: "Oracle University",
+      issuerGroups: ["Oracle"],
       year: 2025,
       cardTitle: "OCI DevOps Professional",
+    },
+    {
+      slug: "android-internship",
+      aliases: ["android", "android developer virtual internship"],
+      name: "Android Developer Virtual Internship",
+      image: "/android.jpg",
+      description:
+        "Practical experience in building robust Android applications. EduSkills × AICTE, supported by Google for Developers, Jul–Sep 2025.",
+      issuer: "EduSkills × AICTE",
+      issuerGroups: ["Google", "EduSkills", "AICTE"],
+      year: 2025,
+      cardTitle: "Android Developer Internship",
     },
     {
       slug: "cinehack",
@@ -346,6 +350,7 @@ export const portfolio = {
       description:
         "Recognized for contributions and innovative solutions at CineHack.AI, FISAT, October 2025.",
       issuer: "FISAT",
+      issuerGroups: ["FISAT"],
       year: 2025,
       cardTitle: "CineHack.AI — Appreciation",
     },
@@ -357,6 +362,7 @@ export const portfolio = {
       description:
         "Foundational knowledge and practical skills in Python programming.",
       issuer: "Meta / Coursera",
+      issuerGroups: ["Meta", "Coursera"],
       year: 2025,
       cardTitle: "Programming in Python",
     },
@@ -368,6 +374,7 @@ export const portfolio = {
       description:
         "Successfully participated in the Tribe Codeathon conducted by Student Tribe on October 25th, 2025.",
       issuer: "Student Tribe",
+      issuerGroups: ["Student Tribe"],
       year: 2025,
       cardTitle: "Tribe Codeathon",
     },
@@ -379,6 +386,7 @@ export const portfolio = {
       description:
         "Abstract Review Round at VNR Vignana Jyothi Institute of Engineering & Technology, Telangana.",
       issuer: "VNR VJIET",
+      issuerGroups: ["VNR VJIET"],
       year: 2025,
       cardTitle: "VJ Hackathon — Team EduVators",
     },

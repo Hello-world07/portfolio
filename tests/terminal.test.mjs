@@ -44,13 +44,12 @@ test("open supports every project slug, name, aliases and number", () => {
   assert.equal(resolveCommand("open nonexistent").type, "message");
   assert.equal(resolveCommand("open").type, "message");
 });
-test("typos suggest a valid command without executing it", () => {
-  assert.deepEqual(resolveCommand("projets"), {
-    type: "unknown",
-    suggestion: "projects",
-  });
-  assert.equal(resolveCommand("zzzzzzzzzz").suggestion, null);
-  assert.equal(resolveCommand("projects extra").type, "message");
+test("clear typos run with a notice; unknown input offers useful chips", () => {
+  assert.equal(resolveCommand("projets").type, "projects");
+  assert.equal(resolveCommand("projets").correction, "projects");
+  assert.equal(resolveCommand("zzzzzzzzzz").type, "unknown");
+  assert.deepEqual(resolveCommand("zzzzzzzzzz").chips, ["about", "projects", "resume", "contact"]);
+  assert.equal(resolveCommand("show me projects please").type, "projects");
 });
 test("only the three supported themes can run", () => {
   for (const theme of ["green", "amber", "light"])
@@ -115,6 +114,9 @@ test("round 2 command set is complete and social commands expose verified URLs",
   const expected = [
     "help",
     "about",
+    "whoami",
+    "neofetch",
+    "date",
     "education",
     "experience",
     "skills",

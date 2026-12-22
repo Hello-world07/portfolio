@@ -1,0 +1,272 @@
+{
+  "/1oracle.jpg": {
+    "width": 1650,
+    "height": 1275,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/1oracle-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/1oracle-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/1oracle-1280.webp"
+      },
+      {
+        "width": 1650,
+        "url": "/images/1oracle-1650.webp"
+      }
+    ]
+  },
+  "/android.jpg": {
+    "width": 1240,
+    "height": 1755,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/android-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/android-720.webp"
+      },
+      {
+        "width": 1240,
+        "url": "/images/android-1240.webp"
+      }
+    ]
+  },
+  "/cinehack.jpg": {
+    "width": 2000,
+    "height": 1414,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/cinehack-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/cinehack-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/cinehack-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/cinehack-1920.webp"
+      }
+    ]
+  },
+  "/dev.jpg": {
+    "width": 1755,
+    "height": 1240,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/dev-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/dev-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/dev-1280.webp"
+      },
+      {
+        "width": 1755,
+        "url": "/images/dev-1755.webp"
+      }
+    ]
+  },
+  "/favicon.png": {
+    "width": 96,
+    "height": 96,
+    "variants": [
+      {
+        "width": 48,
+        "url": "/images/favicon-48.webp"
+      },
+      {
+        "width": 64,
+        "url": "/images/favicon-64.webp"
+      },
+      {
+        "width": 96,
+        "url": "/images/favicon-96.webp"
+      }
+    ]
+  },
+  "/image1.png": {
+    "width": 3360,
+    "height": 2100,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/image1-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/image1-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/image1-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/image1-1920.webp"
+      }
+    ]
+  },
+  "/image2.png": {
+    "width": 3360,
+    "height": 2100,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/image2-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/image2-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/image2-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/image2-1920.webp"
+      }
+    ]
+  },
+  "/image3.png": {
+    "width": 3360,
+    "height": 2100,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/image3-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/image3-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/image3-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/image3-1920.webp"
+      }
+    ]
+  },
+  "/image4.png": {
+    "width": 3360,
+    "height": 2100,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/image4-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/image4-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/image4-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/image4-1920.webp"
+      }
+    ]
+  },
+  "/image5.png": {
+    "width": 3360,
+    "height": 2100,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/image5-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/image5-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/image5-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/image5-1920.webp"
+      }
+    ]
+  },
+  "/profile.jpg": {
+    "width": 500,
+    "height": 500,
+    "variants": [
+      {
+        "width": 320,
+        "url": "/images/profile-320.webp"
+      },
+      {
+        "width": 500,
+        "url": "/images/profile-500.webp"
+      }
+    ]
+  },
+  "/python.jpg": {
+    "width": 2200,
+    "height": 1700,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/python-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/python-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/python-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/python-1920.webp"
+      }
+    ]
+  },
+  "/tribe-codeathon.jpg": {
+    "width": 2048,
+    "height": 1448,
+    "variants": [
+      {
+        "width": 360,
+        "url": "/images/tribe-codeathon-360.webp"
+      },
+      {
+        "width": 720,
+        "url": "/images/tribe-codeathon-720.webp"
+      },
+      {
+        "width": 1280,
+        "url": "/images/tribe-codeathon-1280.webp"
+      },
+      {
+        "width": 1920,
+        "url": "/images/tribe-codeathon-1920.webp"
+      }
+    ]
+  }
+}

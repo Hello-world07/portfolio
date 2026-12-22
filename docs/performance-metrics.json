@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "before",
+    "mode": "mobile",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-22T12:55:33.129Z",
+    "score": 97,
+    "FCP": 1610.9697,
+    "LCP": 2397.29435,
+    "TBT": 22.000000000000227,
+    "CLS": 0,
+    "unusedJSBytes": 44877,
+    "imageSavingsBytes": 13204,
+    "renderBlockingScore": 0,
+    "networkChain": 601
+  },
+  {
+    "phase": "before",
+    "mode": "desktop",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-22T12:55:42.746Z",
+    "score": 99,
+    "FCP": 643.72525,
+    "LCP": 797.70975,
+    "TBT": 0,
+    "CLS": 0.0029691196224790593,
+    "unusedJSBytes": 44877,
+    "imageSavingsBytes": 13511,
+    "renderBlockingScore": 0,
+    "networkChain": 598
+  },
+  {
+    "phase": "after",
+    "mode": "mobile",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-22T12:54:36.806Z",
+    "score": 100,
+    "FCP": 613.1095,
+    "LCP": 1859.3285,
+    "TBT": 53,
+    "CLS": 0,
+    "unusedJSBytes": 34966,
+    "imageSavingsBytes": 0,
+    "renderBlockingScore": 1,
+    "networkChain": 69
+  },
+  {
+    "phase": "after",
+    "mode": "desktop",
+    "lighthouseVersion": "13.9.1",
+    "fetchTime": "2026-12-22T12:54:42.058Z",
+    "score": 100,
+    "FCP": 163.0894,
+    "LCP": 444.26820000000004,
+    "TBT": 0,
+    "CLS": 0,
+    "unusedJSBytes": 34966,
+    "imageSavingsBytes": 0,
+    "renderBlockingScore": 1,
+    "networkChain": 33
+  }
+]

@@ -8,16 +8,17 @@ import {
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import Shell from "./components/portfolio/Shell";
-import {
-  HomePage,
-  AboutPage,
-  SkillsPage,
-  ProjectsPage,
-  ProjectPage,
-  CertificatesPage,
-  ContactPage,
-  NotFound,
-} from "./components/portfolio/Content";
+import { lazy } from "react";
+import { HomePage } from "./components/portfolio/HomePage";
+const loadContent = () => import("./components/portfolio/Content");
+const page = name => lazy(() => loadContent().then(module => ({ default: module[name] })));
+const AboutPage = page("AboutPage");
+const SkillsPage = page("SkillsPage");
+const ProjectsPage = page("ProjectsPage");
+const ProjectPage = page("ProjectPage");
+const CertificatesPage = page("CertificatesPage");
+const ContactPage = page("ContactPage");
+const NotFound = page("NotFound");
 function LegacyProjects() {
   const location = useLocation();
   const legacy = {

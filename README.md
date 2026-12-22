@@ -20,16 +20,17 @@ npm run build
 
 ## CLI
 
-`help`, `about`, `education`, `experience`, `skills`, `projects`, `open <name|number>`, `certificates`, `cert <name|number>`, `contact`, `socials`, `linkedin`, `github`, `twitter`, `instagram`, `email`, `website`, `resume`, `hire`, `theme <green|amber|light>`, `clear`, `ui`, `goto <page>`.
+`help`, `about`, `whoami`, `neofetch`, `date`, `education`, `experience`, `skills`, `projects`, `open <name|number>`, `certificates`, `cert <name|number>`, `contact`, `socials`, `linkedin`, `github`, `twitter`, `instagram`, `email`, `website`, `resume`, `hire`, `theme <green|amber|light>`, `clear`, `ui`, `goto <page>`.
 
-`open` opens the same project detail route used by UI cards. `cert` shows the same certificate card and image viewer. Social commands show clickable profile URLs. Plain phrases and typo suggestions work, and command chips require no typing.
+`open` opens the same project detail route used by UI cards. `cert` shows the same certificate card and image viewer. Social commands show clickable profile URLs. Loose conversational phrases and aliases work. Unique fuzzy matches run with a “Showing results for” notice; ambiguous matches offer clickable choices. Partial names work (`open expense`, `cert oracle`). Unknown input always offers four command chips. `sudo hire pranith` is a small professional easter egg.
 
-- Tab completes commands and `open`, `cert`, `theme`, and `goto` arguments.
+- Ghost suggestions preview completions. Tab completes commands and `open`, `cert`, `theme`, and `goto` arguments.
+- Ctrl+L clears output. Short reply animations can be skipped with any key or click and are disabled for reduced motion.
 - Up/down arrows browse history while preserving an unfinished draft.
 - `/` focuses the prompt outside editable fields and image dialogs.
 - Shift+Tab leaves the input. Escape clears it; Tab also leaves an empty prompt.
 
-Body text is 16px with a 1.6 line height. Secondary text and tags are 14px, with nothing below 13px. Page titles are 36–40px, section titles 24–28px, and card titles 18–20px. CLI output is 14px monospace on desktop and 13px on phones, with a 1.5 line height. Native phone edit fields remain 16px to prevent iOS focus zoom. Buttons retain 44px touch targets. All three theme palettes have AA text contrast. Native image dialogs support Escape, focus trapping, and return focus. Animations respect reduced motion; media does not autoplay.
+Body text is 16px with a 1.6 line height. Secondary text and tags are 14px, with nothing below 13px. Page titles are 36–40px, section titles 24–28px, and card titles 18–20px. CLI output is 14px monospace on desktop and 13px on phones, with a 1.5 line height. Native phone edit fields remain 16px to prevent iOS focus zoom. Buttons retain 44px touch targets. All three theme palettes have AA text contrast. Native image dialogs support previous/next buttons, arrow keys, touch swipes, Escape, focus trapping, original-image links, and return focus. Animations respect reduced motion; media does not autoplay.
 
 ## Content coverage
 
@@ -37,6 +38,14 @@ See [the old-to-new inventory](docs/content-migration.md) for every migrated pag
 
 The phone number is not rendered on any page or in CLI output. The original `/resume_pranith.pdf` remains unchanged, as explicitly requested. Contact uses the existing backend; browser validation used mocked delivery, without sending a real message.
 
-Responsive layouts are checked at 360, 390, 414, 768, 1024, and 1440px. Project and certificate grids use one column on phones, two at 768–1023px, and three from 1024px. Videos keep a 16:9 ratio; image dialogs fit the dynamic viewport. Safe-area insets and `100dvh` support notched phones. CLI output wraps, command chips scroll within their own row, and a Visual Viewport resize handler keeps the prompt in view when a software keyboard reduces the available height.
+Responsive layouts are checked at 360, 390, 414, 768, 1024, and 1440px. Projects have a wide featured card and category filters; certificates have issuer filters and live counts. Filtered collections reserve their measured height to avoid footer jumps. Grids use one column on phones, two at 768–1023px, and up to three from 1024px; two remaining project cards share two desktop columns. Videos keep a 16:9 ratio; image dialogs fit the dynamic viewport. Safe-area insets and `100dvh` support notched phones. CLI output wraps, command chips scroll within their own row, and a Visual Viewport resize handler keeps the prompt in view when a software keyboard reduces the available height.
 
 Focus rings use `:focus-visible` on controls only. Pointer navigation does not focus the main wrapper; keyboard navigation retains route focus and screen-reader continuity. Non-interactive containers never receive a focus outline.
+
+Round 5 CLI inputs and validation results are recorded in [the validation table](docs/round5-validation.md).
+
+## Loading performance
+
+Poppins is self-hosted unchanged in WOFF2 subsets (license in `public/fonts/OFL.txt`). The production build inlines the small shared stylesheet, preloads the matching responsive portrait and primary fonts, and loads CLI/secondary-page code on demand. Image variants in `public/images` are generated from the retained originals; `src/lib/image-assets.json` records dimensions and `srcset` candidates. Card/gallery images remain lazy-loaded, while the home portrait stays eager/high-priority. The original PNG favicon and SEO image URLs remain unchanged.
+
+See [production performance verification](docs/performance-validation.md) for measured before/after results and limitations.

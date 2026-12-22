@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { portfolio as p } from "../../data/portfolio";
 import { commands, completions, resolveCommand } from "../../lib/terminal";
 import { usePortfolio } from "./context";
@@ -7,7 +7,6 @@ import {
   SkillsPage,
   Education,
   Experience,
-  ContactDetails,
   ContactForm,
   CertificateCard,
   Socials,
@@ -16,165 +15,80 @@ import {
 import { Terminal, CornerDownLeft, ArrowUpRight } from "./icons";
 import Emphasis from "./Emphasis";
 
+function CommandChips({ items, run }) {
+  return <div className="reply-chips">{items.map(command => <button key={command} className="button secondary" onClick={() => run(command)}>{command}</button>)}</div>;
+}
+function SummaryCard({ compact = false }) {
+  return <div className="cli-summary">
+    <strong className="accent">{p.name} @ portfolio</strong>
+    <dl>
+      <div><dt>Role</dt><dd>{p.role}</dd></div>
+      <div><dt>Location</dt><dd>{p.location}</dd></div>
+      {!compact && <><div><dt>Education</dt><dd>{p.degreeSummary}</dd></div><div><dt>Stack</dt><dd>{p.headlineSkills.join(" · ")}</dd></div></>}
+      <div><dt>Status</dt><dd>{p.availability}</dd></div>
+    </dl>
+    {!compact && <p><Emphasis text={p.summary} /></p>}
+  </div>;
+}
 function Output({ result, run }) {
   switch (result.type) {
     case "help":
-      return (
-        <div className="command-list">
-          {commands.map((c) => (
-            <button
-              key={c.name}
-              onClick={() =>
-                run(
-                  ["open", "cert"].includes(c.name)
-                    ? `${c.name} 1`
-                    : c.name === "goto"
-                      ? "goto home"
-                      : c.name === "theme"
-                        ? "theme green"
-                        : c.name,
-                )
-              }
-            >
-              <strong>{c.name}</strong>
-              <span>{c.description}</span>
-            </button>
-          ))}
-        </div>
-      );
+      return <div className="command-list">{commands.map(c => <button key={c.name} onClick={() => run(["open", "cert"].includes(c.name) ? `${c.name} 1` : c.name === "goto" ? "goto home" : c.name === "theme" ? "theme green" : c.name)}><strong>{c.name}</strong><span>{c.description}</span></button>)}</div>;
     case "about":
-      return <AboutPage />;
-    case "education":
-      return <Education />;
-    case "experience":
-      return <Experience />;
-    case "skills":
-      return <SkillsPage />;
+    case "neofetch":
+      return <><SummaryCard /><details className="cli-background"><summary>Full background, education and experience</summary><AboutPage /></details>{!result.chips && <CommandChips items={["projects", "skills", "contact"]} run={run} />}</>;
+    case "whoami": return <><SummaryCard compact /><CommandChips items={["about", "projects", "contact"]} run={run} /></>;
+    case "location": return <><p><strong>Location:</strong> {p.location}</p><CommandChips items={["about", "contact"]} run={run} /></>;
+    case "education": return <Education />;
+    case "experience": return <Experience />;
+    case "skills": return <SkillsPage />;
     case "projects":
-      return (
-        <ol className="numbered-items">
-          {p.projects.map((project, i) => (
-            <li key={project.slug}>
-              <h3>{project.name}</h3>
-              <p>
-                <Emphasis text={project.outcome} />
-              </p>
-              <div className="tags">
-                {project.tags.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-              <button
-                className="button secondary"
-                onClick={() => run(`open ${i + 1}`)}
-              >
-                open {i + 1}
-                <ArrowUpRight />
-              </button>
-            </li>
-          ))}
-        </ol>
-      );
+      return <ol className="numbered-items">{(result.items || p.projects).map(project => {
+        const number = p.projects.indexOf(project) + 1;
+        return <li key={project.slug} value={number}><h3><button className="text-command" onClick={() => run(`open ${number}`)}>{project.name} <ArrowUpRight /></button></h3><p><Emphasis text={project.outcome} /></p><div className="tags">{project.tags.map(t => <span key={t}>{t}</span>)}</div></li>;
+      })}</ol>;
     case "certificates":
-      return (
-        <ol className="numbered-items">
-          {p.certificates.map((cert, i) => (
-            <li key={cert.slug}>
-              <h3>{cert.name}</h3>
-              <p>
-                <strong>{cert.issuer}</strong> · {cert.year}
-              </p>
-              <button
-                className="button secondary"
-                onClick={() => run(`cert ${i + 1}`)}
-              >
-                cert {i + 1}
-                <ArrowUpRight />
-              </button>
-            </li>
-          ))}
-        </ol>
-      );
-    case "cert":
-      return (
-        <CertificateCard
-          certificate={result.certificate}
-          index={p.certificates.indexOf(result.certificate)}
-        />
-      );
-    case "contact":
-      return (
-        <>
-          <ContactDetails />
-          <ContactForm />
-        </>
-      );
-    case "socials":
-      return <Socials />;
-    case "social":
-      return (
-        <>
-          <h3>{result.social.label}</h3>
-          {result.social.url ? (
-            <a
-              className="url-link"
-              href={result.social.url}
-              target={result.social.command === "email" ? undefined : "_blank"}
-              rel="noreferrer"
-            >
-              {result.social.url.replace("mailto:", "")}
-              <ArrowUpRight />
-            </a>
-          ) : (
-            <p>This profile URL is not available yet.</p>
-          )}
-        </>
-      );
-    case "resume":
-      return <ResumeLink />;
-    case "hire":
-      return (
-        <>
-          <h3>Let’s build something meaningful.</h3>
-          <p>
-            <Emphasis text={p.pitch} />
-          </p>
-          <div className="actions">
-            <ResumeLink />
-            <a className="button secondary" href={`mailto:${p.email}`}>
-              Email {p.name}
-              <ArrowUpRight />
-            </a>
-          </div>
-        </>
-      );
-    case "theme":
-      return <p>Theme set to {result.theme}.</p>;
+      return <ol className="numbered-items">{(result.items || p.certificates).map(cert => {
+        const number = p.certificates.indexOf(cert) + 1;
+        return <li key={cert.slug} value={number}><h3><button className="text-command" onClick={() => run(`cert ${number}`)}>{cert.name} <ArrowUpRight /></button></h3><p><strong>{cert.issuer}</strong> · {cert.year}</p></li>;
+      })}</ol>;
+    case "cert": return <CertificateCard certificate={result.certificate} />;
+    case "contact": return <><p><strong>Get in touch:</strong> {p.contact.intro}</p><Socials /><ResumeLink /><details><summary>Send a message</summary><ContactForm /></details></>;
+    case "socials": return <Socials />;
+    case "social": return <><p><strong>{result.social.label}:</strong></p><a className="url-link" href={result.social.url} target={result.social.command === "email" ? undefined : "_blank"} rel="noreferrer">{result.social.url.replace("mailto:", "")}<ArrowUpRight /></a></>;
+    case "resume": return <><p><strong>Resume:</strong> Download the current PDF.</p><ResumeLink /></>;
+    case "hire": return <>{result.joke && <p>{result.joke}</p>}<p><strong>{p.availability}.</strong></p><p><Emphasis text={p.pitch} /></p><div className="actions"><ResumeLink /><a className="button secondary" href={`mailto:${p.email}`}>Email {p.name}<ArrowUpRight /></a><button className="button secondary" onClick={() => run("contact")}>Contact <ArrowUpRight /></button></div></>;
+    case "theme": return <p><strong>Theme:</strong> {result.theme}.</p>;
+    case "suggestions":
     case "unknown":
-      return (
-        <p>
-          Command not found.{" "}
-          {result.suggestion ? (
-            <>
-              Did you mean{" "}
-              <button
-                className="text-command"
-                onClick={() => run(result.suggestion)}
-              >
-                {result.suggestion}
-              </button>
-              ?
-            </>
-          ) : (
-            <button className="text-command" onClick={() => run("help")}>
-              See available commands
-            </button>
-          )}
-        </p>
-      );
-    default:
-      return <p>{result.text}</p>;
+    case "date":
+    case "message": return <p><strong>{result.type === "date" ? "Local time: " : ""}</strong>{result.text}</p>;
+    default: return null;
   }
+}
+function Reply({ result, run, animate }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!animate || reduced.matches) return;
+    const root = ref.current;
+    const lines = [...root.children].flatMap(el => el.matches(".numbered-items,.command-list") ? [...el.children] : [el]);
+    // Stream short rows without delaying input, navigation, or assistive technology.
+    const animations = lines.map((el, index) => el.animate(
+      [{opacity: 0, clipPath: "inset(0 100% 0 0)"}, {opacity: 1, clipPath: "inset(0 0 0 0)"}],
+      {duration: 180, delay: Math.min(index, 5) * 160, easing: "steps(12, end)", fill: "backwards"},
+    ));
+    const finish = () => animations.forEach(animation => animation.cancel());
+    document.addEventListener("keydown", finish, true);
+    document.addEventListener("pointerdown", finish, true);
+    reduced.addEventListener("change", finish);
+    return () => { finish(); document.removeEventListener("keydown", finish, true); document.removeEventListener("pointerdown", finish, true); reduced.removeEventListener("change", finish); };
+  }, [animate]);
+  return <>
+    {result.correction && <p className="correction-notice">Showing results for {result.correction}</p>}
+    {result.lead && <p>{result.lead}</p>}
+    <div ref={ref} className="reply-lines"><Output result={result} run={run} />{result.chips && <CommandChips items={result.chips} run={run} />}</div>
+  </>;
 }
 export default function TerminalView() {
   const { theme, setTheme, changeMode, visit, session, setSession } =
@@ -189,6 +103,7 @@ export default function TerminalView() {
   const draftRef = useRef("");
   const completionRef = useRef(null);
   const { entries, history, welcome } = session;
+  const ghost = input && completions(input).find(value => value.startsWith(input.toLowerCase()));
   useEffect(() => {
     const viewport = window.visualViewport;
     if (!viewport) return;
@@ -237,6 +152,12 @@ export default function TerminalView() {
   }, []);
   useEffect(() => {
     const focus = (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === "l" && !e.target.closest("dialog")) {
+        e.preventDefault();
+        setSession(s => ({ ...s, entries: [], welcome: false }));
+        inputRef.current?.focus({ preventScroll: true });
+        return;
+      }
       if (
         e.key === "/" &&
         !e.ctrlKey &&
@@ -252,7 +173,7 @@ export default function TerminalView() {
     };
     document.addEventListener("keydown", focus);
     return () => document.removeEventListener("keydown", focus);
-  }, []);
+  }, [setSession]);
   useEffect(() => {
     const log = logRef.current;
     if (log)
@@ -273,8 +194,8 @@ export default function TerminalView() {
     }));
     if (result.type === "theme") setTheme(result.theme);
     if (result.type === "ui") changeMode("ui");
-    if (result.type === "goto") visit(result.path);
-    if (result.type === "open") visit(result.project.url);
+    if (result.type === "goto") visit(result.path, result.correction);
+    if (result.type === "open") visit(result.project.url, result.correction);
     inputRef.current?.focus({ preventScroll: true });
   }
   function key(e) {
@@ -386,7 +307,7 @@ export default function TerminalView() {
                 <span>visitor@pranith:~$</span> {entry.raw}
               </div>
               <div className="command-output">
-                <Output result={entry.result} run={run} />
+                <Reply result={entry.result} run={run} animate={i === entries.length - 1} />
               </div>
             </div>
           ))}
@@ -400,6 +321,7 @@ export default function TerminalView() {
         >
           <label htmlFor="terminal-command">visitor@pranith:~$</label>
           <div className="terminal-input-wrap">
+            {ghost && ghost.length > input.length && <span className="ghost-completion" aria-hidden="true"><span>{input}</span>{ghost.slice(input.length)}</span>}
             <input
               id="terminal-command"
               ref={inputRef}
@@ -458,6 +380,7 @@ export default function TerminalView() {
           <span>
             <kbd>/</kbd> focus
           </span>
+          <span><kbd>Ctrl+L</kbd> clear</span>
           <span>
             <kbd>Shift + Tab</kbd> leave input
           </span>

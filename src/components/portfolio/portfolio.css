@@ -313,6 +313,7 @@
   border-radius: 4px;
 }
 .portrait-card img {
+  height: auto;
   width: 100%;
   aspect-ratio: 4/4.5;
   object-fit: cover;
@@ -464,6 +465,7 @@
   background: var(--panel);
 }
 .gallery img {
+  height: auto;
   aspect-ratio: 16/10;
   width: 100%;
   object-fit: contain;
@@ -1750,4 +1752,81 @@ body,
 .terminal-window .command-output .social-list a :is(strong, span) {
   font-size: var(--cli-size);
   line-height: 1.5;
+}
+
+/* Round 5: filtered collections and a compact, interactive terminal. */
+.filter-chips,
+.reply-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+.filter-chips button { text-transform: capitalize; }
+.filter-chips button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--page);
+  border-color: var(--accent);
+}
+.filter-count { color: var(--muted); font-size: 14px; margin-block: 16px 24px; }
+.filter-results { min-width: 0; }
+.project-card { border-top: 2px solid var(--accent); }
+.project-card-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; }
+.project-card-copy .tags { margin-top: auto; }
+.project-card-copy .actions { margin-top: 20px; }
+.featured-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.featured-project .project-art { margin: 0; }
+.featured-project .project-card-copy .tags { margin-top: 0; }
+.project-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.certificate-title { font: inherit; color: inherit; text-align: left; padding: 0; border: 0; text-decoration: none; }
+.certificate-title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.issuer-badge { display: inline-block; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 3px 7px; }
+.certificate-meta { align-items: start; gap: 10px; }
+.certificate-meta time { font-size: 14px; white-space: nowrap; padding-block: 3px; }
+.certificate-placeholder { aspect-ratio: 4/3; min-height: 0; }
+.viewer-navigation { grid-area: caption; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.viewer-navigation > span { color: var(--muted); font-size: 14px; }
+.image-viewer > div { grid-template-areas: "title close" "image image" "caption caption" "link link"; }
+.image-viewer img { max-height: max(100px, calc(100dvh - 310px)); touch-action: pan-y pinch-zoom; }
+.image-viewer::backdrop { background: rgb(0 0 0 / 85%); }
+.correction-notice { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.terminal-window .correction-notice { font-size: var(--cli-size); }
+.cli-summary { border: 1px solid var(--line); border-left: 2px solid var(--accent); background: var(--panel); border-radius: 5px; padding: 16px; }
+.cli-summary dl { margin-block: 14px; }
+.cli-summary dl > div { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 12px; margin-block: 8px; }
+.cli-summary dt { font-weight: 700; color: var(--accent); }
+.cli-summary dd { margin: 0; overflow-wrap: anywhere; }
+.cli-background { margin-block: 14px; }
+.terminal-window .reply-chips { margin-block: 12px 0; }
+.terminal-window .reply-chips button { padding: 6px 10px; }
+.terminal-window .numbered-items h3 .text-command { display: inline-flex; gap: 8px; text-align: left; }
+.terminal-window .reply-lines :is(dt, dd, time, strong, .issuer-badge) { font-size: var(--cli-size); line-height: 1.5; }
+.ghost-completion { position: absolute; inset: 0; padding: 12px; display: flex; align-items: center; white-space: pre; overflow: hidden; pointer-events: none; color: var(--muted); font: 14px/1.5 ui-monospace, monospace; }
+.ghost-completion > span { color: transparent; }
+.terminal-input-wrap input { position: relative; z-index: 1; }
+#demo-video { scroll-margin-top: 170px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card, .certificate-card { transition: transform .18s ease, border-color .18s ease; }
+  .project-card:hover, .certificate-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filter-results { animation: enter-page .18s ease-out; }
+}
+@media (max-width: 767px) {
+  .featured-project { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .project-grid:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .image-viewer > div { grid-template-areas: "close" "title" "image" "caption" "link"; }
+  .image-viewer img { max-height: max(100px, calc(100dvh - 360px)); }
+  .viewer-navigation { gap: 8px; }
+  .viewer-navigation button { padding-inline: 10px; }
+  .ghost-completion { font-size: 16px; }
+  .cli-summary { padding: 12px; }
+  .cli-summary dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .filter-chips button { padding-inline: 10px; }
 }

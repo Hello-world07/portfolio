@@ -1,91 +1,14 @@
 import { Link, useParams } from "react-router-dom";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { portfolio as p } from "../../data/portfolio";
-import { socialLinks } from "../../lib/terminal";
+import { ResumeLink, Socials, PageTitle } from "./Common";
+export { ResumeLink, Socials, PageTitle } from "./Common";
+import ResponsiveImage from "./ResponsiveImage";
+import { imageSource } from "../../lib/images";
 import { usePortfolio } from "./context";
 import { ArrowUpRight, Download, Mail } from "./icons";
 import Emphasis from "./Emphasis";
 
-export function ResumeLink() {
-  return (
-    <a className="button secondary" href={p.resume} download>
-      Download Resume <Download />
-    </a>
-  );
-}
-export function Socials() {
-  return (
-    <div className="social-list">
-      {socialLinks
-        .filter((s) => s.url)
-        .map((s) => (
-          <a
-            key={s.command}
-            href={s.url}
-            target={s.command === "email" ? undefined : "_blank"}
-            rel="noreferrer"
-          >
-            <strong>{s.label}</strong>
-            <span>{s.url.replace("mailto:", "")}</span>
-            <ArrowUpRight />
-          </a>
-        ))}
-    </div>
-  );
-}
-export function PageTitle({ label, title, children }) {
-  return (
-    <div className="page-title">
-      <p className="eyebrow">{label}</p>
-      <h1>
-        {title}
-        <span className="accent">.</span>
-      </h1>
-      {children && <p>{children}</p>}
-    </div>
-  );
-}
-export function HomePage() {
-  return (
-    <section className="home-hero">
-      <div>
-        <h1>
-          {p.name.split(" ")[0]}
-          <br />
-          {p.name.split(" ").slice(1).join(" ")}
-          <span className="accent">.</span>
-        </h1>
-        <p className="hero-role">{p.role}</p>
-        <p className="hero-summary">
-          <Emphasis text={p.summary} />
-        </p>
-        <div className="actions">
-          <Link className="button" to="/projects?mode=ui">
-            View Projects <ArrowUpRight />
-          </Link>
-          <ResumeLink />
-          <Link className="button secondary" to="/contact?mode=ui">
-            Contact <Mail />
-          </Link>
-        </div>
-        <ul className="home-facts" aria-label="Quick facts">
-          <li>{p.location}</li>
-          <li>
-            <strong>{p.degreeSummary}</strong>
-          </li>
-          <li>
-            <span className="status-dot" />
-            {p.availability}
-          </li>
-        </ul>
-      </div>
-      <figure className="portrait-card">
-        <img src={p.portrait} alt={p.name} fetchPriority="high" />
-        <figcaption>DEVELOPER. LEARNER. BUILDER.</figcaption>
-      </figure>
-    </section>
-  );
-}
 export function Education() {
   return (
     <section className="content-section">
@@ -226,44 +149,64 @@ export function ProjectLinks({ project }) {
     </div>
   );
 }
-export function ProjectsPage() {
-  return (
-    <>
-      <PageTitle label="03 / PROJECTS" title="Learning by building">
-        {p.projectsIntro}
-      </PageTitle>
-      <div className="two-column project-grid">
-        {p.projects.map((project, i) => (
-          <article className="panel project-card" key={project.slug}>
-            <div className="project-art" aria-hidden="true">
-              {project.image ? (
-                <img src={project.image} alt="" loading="lazy" />
-              ) : (
-                <span>{project.glyph}</span>
-              )}
-            </div>
-            <p className="eyebrow">
-              {String(i + 1).padStart(2, "0")} / {project.category}
-            </p>
-            <h2>{project.cardTitle}</h2>
-            <p className="project-outcome">
-              <Emphasis text={project.outcome} />
-            </p>
-            <div className="tags">
-              {project.tags.map((t) => (
-                <span key={t}>
-                  <strong>{t}</strong>
-                </span>
-              ))}
-            </div>
-            <Link className="button" to={`${project.url}?mode=ui`}>
-              Explore project <ArrowUpRight />
-            </Link>
-          </article>
-        ))}
+function FilterChips({ label, options, selected, onChange }) {
+  return <div className="filter-chips" role="group" aria-label={label}>{options.map(option => <button key={option} className="button secondary" aria-pressed={selected === option} onClick={() => onChange(option)}>{option}</button>)}</div>;
+}
+// Reserve the measured unfiltered height so a filter never pulls the footer upward.
+function useFilterHeight(selected) {
+  const ref = useRef(null);
+  const width = useRef(0);
+  const [height, setHeight] = useState(0);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    const update = () => {
+      const nextWidth = element.clientWidth;
+      const nextHeight = element.getBoundingClientRect().height;
+      const resized = width.current !== nextWidth;
+      width.current = nextWidth;
+      setHeight(previous => resized || selected === "All" ? nextHeight : Math.max(previous, nextHeight));
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => observer.disconnect();
+  }, [selected]);
+  return [ref, height];
+}
+function ProjectCard({ project, featured = false }) {
+  const number = p.projects.indexOf(project) + 1;
+  return <article className={`panel project-card${featured ? " featured-project" : ""}`}>
+    <div className="project-art" aria-hidden="true">{project.image ? <ResponsiveImage src={project.image} alt="" loading={featured ? "eager" : "lazy"} sizes="(max-width: 767px) calc(100vw - 84px), 520px" /> : <span>{project.glyph}</span>}</div>
+    <div className="project-card-copy">
+      <p className="eyebrow">{String(number).padStart(2, "0")} / {project.category}{featured && " / FEATURED"}</p>
+      <h2>{project.cardTitle}</h2>
+      <p className="project-outcome"><Emphasis text={project.outcome} /></p>
+      <div className="tags">{project.tags.map(t => <span key={t}><strong>{t}</strong></span>)}</div>
+      <div className="actions">
+        <Link className="button" to={`${project.url}?mode=ui`}>Explore project <ArrowUpRight /></Link>
+        {featured && (project.video ? <Link className="button secondary" to={`${project.url}?mode=ui#demo-video`}>Watch demo <ArrowUpRight /></Link> : project.links[0] && <a className="button secondary" href={project.links[0].url} target="_blank" rel="noreferrer">{project.links[0].label} <ArrowUpRight /></a>)}
       </div>
-    </>
-  );
+    </div>
+  </article>;
+}
+export function ProjectsPage() {
+  const [category, setCategory] = useState("All");
+  const categories = ["All", ...new Set(p.projects.map(project => project.category))];
+  const filtered = p.projects.filter(project => category === "All" || project.category === category);
+  const featured = filtered.find(project => project.featured);
+  const remaining = filtered.filter(project => project !== featured);
+  const [resultsRef, height] = useFilterHeight(category);
+  return <>
+    <PageTitle label="03 / PROJECTS" title="Learning by building">{p.projectsIntro}</PageTitle>
+    <FilterChips label="Filter projects by category" options={categories} selected={category} onChange={setCategory} />
+    <p className="filter-count" role="status">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
+    <div className="filter-stage" style={{minHeight: height || undefined}}>
+      <div ref={resultsRef} className="filter-results" key={category}>
+        {featured && <ProjectCard project={featured} featured />}
+        <div className="project-grid two-column">{remaining.map(project => <ProjectCard key={project.slug} project={project} />)}</div>
+      </div>
+    </div>
+  </>;
 }
 export function Gallery({ images }) {
   const { viewImage } = usePortfolio();
@@ -272,10 +215,10 @@ export function Gallery({ images }) {
       {images.map((image) => (
         <figure key={image.src}>
           <button
-            onClick={() => viewImage(image.src, image.label)}
+            onClick={() => viewImage(image.src, image.label, images.map(item => ({ src: item.src, title: item.label })))}
             aria-label={`Enlarge ${image.label}`}
           >
-            <img src={image.src} alt={image.label} loading="lazy" />
+            <ResponsiveImage src={image.src} alt={image.label} loading="lazy" sizes="(max-width: 767px) calc(100vw - 36px), 540px" />
             <span>
               Enlarge <ArrowUpRight />
             </span>
@@ -325,13 +268,13 @@ export function ProjectDetail({ project }) {
         </section>
       )}
       {project.video && (
-        <section className="content-section">
+        <section className="content-section" id="demo-video">
           <h2>Demo video</h2>
           <video
             className="demo-video"
             controls
             preload="none"
-            poster={project.video.poster}
+            poster={imageSource(project.video.poster, 1280)}
             aria-label={project.video.label}
           >
             <source src={project.video.src} type="video/mp4" />
@@ -373,17 +316,20 @@ export function ProjectPage() {
     <NotFound />
   );
 }
-export function CertificateCard({ certificate }) {
+export function CertificateCard({ certificate, gallery }) {
   const { viewImage } = usePortfolio();
+  const images = gallery || p.certificates.filter(cert => cert.image).map(cert => ({ src: cert.image, title: cert.name, original: cert.originalUrl || cert.image }));
+  const open = () => viewImage(certificate.image, certificate.name, images);
   return (
     <article className="panel certificate-card">
       {certificate.image ? (
         <button
           className="certificate-image"
-          onClick={() => viewImage(certificate.image, certificate.name)}
+          onClick={open}
           aria-label={`View ${certificate.name} certificate`}
         >
-          <img
+          <ResponsiveImage
+            sizes="(max-width: 767px) calc(100vw - 84px), (max-width: 1023px) 44vw, 308px"
             src={certificate.image}
             alt={`${certificate.name} certificate`}
             loading="lazy"
@@ -402,10 +348,10 @@ export function CertificateCard({ certificate }) {
           Documented in resume <ArrowUpRight />
         </a>
       )}
-      <h2>{certificate.cardTitle}</h2>
+      <h2>{certificate.image ? <button className="certificate-title text-command" onClick={open}>{certificate.cardTitle}</button> : <a className="certificate-title" href={p.resume} target="_blank" rel="noreferrer">{certificate.cardTitle}</a>}</h2>
       <p className="certificate-meta">
-        <strong>{certificate.issuer}</strong>
-        <strong>{certificate.year}</strong>
+        <strong className="issuer-badge">{certificate.issuer}</strong>
+        <time dateTime={String(certificate.year)}>{certificate.year}</time>
       </p>
       <details>
         <summary>Details</summary>
@@ -417,22 +363,17 @@ export function CertificateCard({ certificate }) {
   );
 }
 export function CertificatesPage() {
-  return (
-    <>
-      <PageTitle label="04 / CERTIFICATES" title="Always learning">
-        {p.certificatesIntro}
-      </PageTitle>
-      <div className="two-column certificates-grid">
-        {p.certificates.map((certificate, i) => (
-          <CertificateCard
-            key={certificate.slug}
-            certificate={certificate}
-            index={i}
-          />
-        ))}
-      </div>
-    </>
-  );
+  const [issuer, setIssuer] = useState("All");
+  const issuers = ["All", ...new Set(p.certificates.flatMap(cert => cert.issuerGroups || [cert.issuer]))];
+  const filtered = p.certificates.filter(cert => issuer === "All" || (cert.issuerGroups || [cert.issuer]).includes(issuer));
+  const gallery = filtered.filter(cert => cert.image).map(cert => ({src: cert.image, title: cert.name, original: cert.originalUrl || cert.image}));
+  const [resultsRef, height] = useFilterHeight(issuer);
+  return <>
+    <PageTitle label="04 / CERTIFICATES" title="Always learning">{p.certificatesIntro}</PageTitle>
+    <FilterChips label="Filter certificates by issuer" options={issuers} selected={issuer} onChange={setIssuer} />
+    <p className="filter-count" role="status">{filtered.length} {filtered.length === 1 ? "certificate" : "certificates"}{issuer !== "All" && ` of ${p.certificates.length}`}</p>
+    <div className="filter-stage" style={{minHeight: height || undefined}}><div ref={resultsRef} key={issuer} className="filter-results two-column certificates-grid">{filtered.map(certificate => <CertificateCard key={certificate.slug} certificate={certificate} gallery={gallery} />)}</div></div>
+  </>;
 }
 export function ContactDetails() {
   return (
