@@ -1,55 +1,57 @@
-// src/App.jsx
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './ThemeContext';
-import Navbar from './components/navbar';
-import Home from './components/home';
-import About from './components/about';
-import Projects from './components/project';
-import Skills from './components/skills';
-import Code from './components/code';
-import ContactUs from './components/contactus';
-import Footer from './components/footer';
-
-// ✅ Vercel Speed Insights & Analytics
-import { SpeedInsights } from '@vercel/speed-insights/react';
-import { Analytics } from '@vercel/analytics/react';
-
-const App = () => {
-  return (
-    <ThemeProvider>
-      <Router>
-        <div className="flex flex-col min-h-screen bg-gray-100 dark:bg-custom-dark transition-colors duration-300">
-          <Routes>
-            {/* Landing page without Navbar and Footer */}
-            <Route path="/" element={<Home />} />
-
-            {/* Layout with Navbar and Footer for other pages */}
-            <Route
-              path="/*"
-              element={
-                <>
-                  <Navbar />
-                  <main className="flex-grow">
-                    <Routes>
-                      <Route path="about" element={<About />} />
-                      <Route path="projects" element={<Projects />} />
-                      <Route path="skills" element={<Skills />} />
-                      <Route path="code" element={<Code />} />
-                      <Route path="contact" element={<ContactUs />} />
-                    </Routes>
-                  </main>
-                  <Footer />
-                </>
-              }
-            />
-          </Routes>
-          <SpeedInsights />
-          <Analytics />
-        </div>
-      </Router>
-    </ThemeProvider>
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
+import Shell from "./components/portfolio/Shell";
+import {
+  HomePage,
+  AboutPage,
+  SkillsPage,
+  ProjectsPage,
+  ProjectPage,
+  CertificatesPage,
+  ContactPage,
+  NotFound,
+} from "./components/portfolio/Content";
+function LegacyProjects() {
+  const location = useLocation();
+  const legacy = {
+    "#project-expense": "expense-tracker",
+    "#project-analytics": "customer-analytics",
+  }[location.hash];
+  return legacy ? (
+    <Navigate replace to={`/projects/${legacy}${location.search}`} />
+  ) : (
+    <ProjectsPage />
   );
-};
-
-export default App;
+}
+function LegacyCertificates() {
+  const location = useLocation();
+  return <Navigate replace to={`/certificates${location.search}`} />;
+}
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Shell />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="skills" element={<SkillsPage />} />
+          <Route path="projects" element={<LegacyProjects />} />
+          <Route path="projects/:slug" element={<ProjectPage />} />
+          <Route path="certificates" element={<CertificatesPage />} />
+          <Route path="code" element={<LegacyCertificates />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+      <SpeedInsights />
+      <Analytics />
+    </BrowserRouter>
+  );
+}
