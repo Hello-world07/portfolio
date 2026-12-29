@@ -4,7 +4,7 @@ React + Vite + Tailwind CSS, with a shared CLI/UI shell and one portfolio conten
 
 ## Routes
 
-`/` is a short introduction with a photo and actions. `/about`, `/skills`, `/projects`, `/certificates`, and `/contact` each show their own content. The five projects—Fynara, Aranyam, Daily Expense Tracker, Customer Analytics and Portfolio Website—each have a `/projects/:slug` case-study page. `/code` and the old project hash bookmarks redirect to the new pages.
+`/` is a short introduction with a photo and actions. `/about`, `/skills`, `/projects`, `/certificates`, and `/contact` each show their own content. The five projects—Fynara, Aranyam, Daily Expense Tracker, Customer Analytics and Portfolio Website—have case-study pages at `/projects/fynara`, `/projects/aranyam`, `/projects/daily-expense-tracker`, `/projects/customer-segmentation` and `/projects/portfolio-website`. The previous expense-tracker, customer-analytics and portfolio paths redirect to their respective case studies, preserving query parameters and anchors. `/code` and the old project hash bookmarks redirect to the new pages.
 
 Every page has navigation, an active-page indicator, the CLI/UI switch, and green/amber/light theme controls. Mobile navigation uses a hamburger menu containing theme controls, navigation links, and Resume; logo, menu button, and CLI/UI controls remain visible in the header. The first visit defaults to UI on every device; explicit `?mode=cli` or `?mode=ui` overrides the saved choice. Page navigation opens UI mode. Browser back/forward restores routes and modes; terminal history survives mode changes.
 

@@ -194,6 +194,5 @@ test("goto routes and project media inventory preserve the original content", ()
   );
   assert.equal(resolveCommand("open 6").type, "message");
   assert.ok(portfolio.education.some((e) => e.degree === "SSC"));
-  for (const project of portfolio.projects)
-    assert.equal(project.url, `/projects/${project.slug}`);
+  assert.equal(new Set(portfolio.projects.map(project => project.url)).size, 5);
 });

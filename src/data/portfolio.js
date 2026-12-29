@@ -204,7 +204,7 @@ export const portfolio = {
     {
       slug: "expense-tracker",
       featured: false,
-      aliases: ["expense", "tracker", "daily expense tracker"],
+      aliases: ["expense", "tracker", "daily expense tracker", "daily-expense-tracker"],
       name: "Daily Expense Tracker",
       category: "Automation",
       type: "Automation",
@@ -223,7 +223,7 @@ export const portfolio = {
       ],
       image: "/image3.png",
       imageAlt: "Google Sheets live expense log",
-      url: "/projects/expense-tracker",
+      url: "/projects/daily-expense-tracker",
       features: [
         {
           title: "Telegram Input",
@@ -304,6 +304,7 @@ export const portfolio = {
         "analytics",
         "customer",
         "customer segmentation",
+        "customer-segmentation",
         "customer segmentation & review sentiment",
       ],
       name: "Customer Segmentation & Review Sentiment",
@@ -316,7 +317,7 @@ export const portfolio = {
       description:
         "Analyzes customer segments and review sentiments to uncover actionable business insights, from raw data to clear visual dashboards.",
       tags: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "NLP"],
-      url: "/projects/customer-analytics",
+      url: "/projects/customer-segmentation",
       buildUrl:
         "https://drive.google.com/file/d/1dun8jYPZeRxjVWGnNLUQNUUlYtHPX01v/view?usp=share_link",
       features: [
@@ -354,7 +355,7 @@ export const portfolio = {
     },
     {
       slug: "portfolio",
-      aliases: ["website", "portfolio website"],
+      aliases: ["website", "portfolio website", "portfolio-website"],
       name: "Portfolio Website",
       category: "Web development",
       type: "Web development",
@@ -376,7 +377,7 @@ export const portfolio = {
           description: "",
         },
       ],
-      url: "/projects/portfolio",
+      url: "/projects/portfolio-website",
       links: [
         {
           label: "Live website",

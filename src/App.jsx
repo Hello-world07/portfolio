@@ -9,6 +9,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import Shell from "./components/portfolio/Shell";
 import { lazy } from "react";
+import { portfolio } from "./data/portfolio";
 import { HomePage } from "./components/portfolio/HomePage";
 const loadContent = () => import("./components/portfolio/Content");
 const page = name => lazy(() => loadContent().then(module => ({ default: module[name] })));
@@ -25,8 +26,9 @@ function LegacyProjects() {
     "#project-expense": "expense-tracker",
     "#project-analytics": "customer-analytics",
   }[location.hash];
-  return legacy ? (
-    <Navigate replace to={`/projects/${legacy}${location.search}`} />
+  const project = portfolio.projects.find(project => project.slug === legacy);
+  return project ? (
+    <Navigate replace to={`${project.url}${location.search}`} />
   ) : (
     <ProjectsPage />
   );

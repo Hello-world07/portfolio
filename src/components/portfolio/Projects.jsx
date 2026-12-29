@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { portfolio as p } from "../../data/portfolio";
 import { usePortfolio } from "./context";
 import { PageTitle } from "./Common";
@@ -157,9 +157,13 @@ export function ProjectDetail({ project }) {
 }
 export function ProjectPage() {
   const { slug } = useParams();
-  const index = p.projects.findIndex(project => project.slug === slug);
+  const location = useLocation();
+  const path = `/projects/${slug}`;
+  // Keep stable content/CLI IDs while resolving the shareable URL from data.
+  const index = p.projects.findIndex(project => project.url === path || project.slug === slug);
   const project = p.projects[index];
   if (!project) return <><PageTitle label="404" title="Project not found" /><Link className="button" to="/projects?mode=ui">Back to projects</Link></>;
+  if (project.url !== path) return <Navigate replace to={{ pathname: project.url, search: location.search, hash: location.hash }} />;
   const previous = p.projects[index - 1], next = p.projects[index + 1];
   return <div className="project-page"><Link className="back-link" to="/projects?mode=ui">← Back to projects</Link><ProjectDetail key={slug} project={project} /><nav className="case-pagination" aria-label="More projects">{previous && <Link to={`${previous.url}?mode=ui`}><span>← Previous project</span><strong>{previous.cardTitle}</strong></Link>}{next && <Link to={`${next.url}?mode=ui`}><span>Next project →</span><strong>{next.cardTitle}</strong></Link>}</nav><Link className="back-link" to="/projects?mode=ui">← Back to projects</Link></div>;
 }

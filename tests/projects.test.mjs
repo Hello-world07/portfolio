@@ -44,3 +44,25 @@ test('published screenshot sources exist, have alt text and exclude the lock scr
     } else assert.ok(readFileSync(`public${image.src}`).length);
   }
 });
+
+
+test('shareable case-study URLs resolve the original content in CLI and retain SPA fallback', () => {
+  const expected = [
+    ['fynara', '/projects/fynara'],
+    ['aranyam', '/projects/aranyam'],
+    ['expense-tracker', '/projects/daily-expense-tracker'],
+    ['customer-analytics', '/projects/customer-segmentation'],
+    ['portfolio', '/projects/portfolio-website'],
+  ];
+  assert.deepEqual(portfolio.projects.map(project => [project.slug, project.url]), expected);
+  for (const [id, url] of expected) {
+    assert.equal(resolveCommand(`open ${id}`).project.url, url);
+    assert.equal(resolveCommand(`open ${url.split('/').at(-1)}`).project.slug, id);
+  }
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.deepEqual(config.rewrites.at(-1), { source: '/(.*)', destination: '/index.html' });
+  for (const path of ['/sitemap.xml', '/robots.txt']) {
+    const first = config.rewrites.find(rule => rule.source === path || rule.source === '/(.*)');
+    assert.equal(first.destination, path);
+  }
+});
