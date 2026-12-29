@@ -66,6 +66,6 @@ export const cases = [
   ['dat','suggestions'],
   ['qzxvbnm','unknown'],
   ['purple satellites dance on toast','unknown'],
-  ['open 1','open','expense-tracker'],
+  ['open 1','open','fynara'],
   ['cert 2','cert','oracle-devops'],
 ];

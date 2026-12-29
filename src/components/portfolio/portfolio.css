@@ -1830,3 +1830,7 @@ body,
   .cli-summary dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .filter-chips button { padding-inline: 10px; }
 }
+
+@media (max-width: 767px) {
+  .cli-view { padding-bottom: var(--keyboard-inset, 0px); }
+}

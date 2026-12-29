@@ -1,0 +1,122 @@
+[
+  {
+    "file": "src/assets/projects/aranyam/about.webp",
+    "width": 1600,
+    "height": 914,
+    "bytes": 107942
+  },
+  {
+    "file": "src/assets/projects/aranyam/contact.webp",
+    "width": 1600,
+    "height": 914,
+    "bytes": 48376
+  },
+  {
+    "file": "src/assets/projects/aranyam/gallery.webp",
+    "width": 1600,
+    "height": 914,
+    "bytes": 99758
+  },
+  {
+    "file": "src/assets/projects/aranyam/home.webp",
+    "width": 1600,
+    "height": 914,
+    "bytes": 59180
+  },
+  {
+    "file": "src/assets/projects/aranyam/menu.webp",
+    "width": 1600,
+    "height": 914,
+    "bytes": 111952
+  },
+  {
+    "file": "src/assets/projects/fynara/actions.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 14718
+  },
+  {
+    "file": "src/assets/projects/fynara/ask-ai.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 15676
+  },
+  {
+    "file": "src/assets/projects/fynara/bills.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 15756
+  },
+  {
+    "file": "src/assets/projects/fynara/emis.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 24310
+  },
+  {
+    "file": "src/assets/projects/fynara/home.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 25960
+  },
+  {
+    "file": "src/assets/projects/fynara/money.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 24546
+  },
+  {
+    "file": "src/assets/projects/fynara/new-emi.webp",
+    "width": 405,
+    "height": 900,
+    "bytes": 14324
+  },
+  {
+    "file": "src/assets/projects/portfolio/certificates-more.webp",
+    "width": 1600,
+    "height": 920,
+    "bytes": 35020
+  },
+  {
+    "file": "src/assets/projects/portfolio/certificates.webp",
+    "width": 1600,
+    "height": 927,
+    "bytes": 56166
+  },
+  {
+    "file": "src/assets/projects/portfolio/cli.webp",
+    "width": 1600,
+    "height": 923,
+    "bytes": 28688
+  },
+  {
+    "file": "src/assets/projects/portfolio/contact.webp",
+    "width": 1600,
+    "height": 1046,
+    "bytes": 37810
+  },
+  {
+    "file": "src/assets/projects/portfolio/home.webp",
+    "width": 1600,
+    "height": 886,
+    "bytes": 37094
+  },
+  {
+    "file": "src/assets/projects/portfolio/projects-featured.webp",
+    "width": 1600,
+    "height": 918,
+    "bytes": 48106
+  },
+  {
+    "file": "src/assets/projects/portfolio/projects-grid.webp",
+    "width": 1600,
+    "height": 898,
+    "bytes": 78262
+  },
+  {
+    "file": "src/assets/projects/portfolio/skills.webp",
+    "width": 1600,
+    "height": 929,
+    "bytes": 37008
+  }
+]

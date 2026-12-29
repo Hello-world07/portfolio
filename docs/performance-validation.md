@@ -1,5 +1,7 @@
 # Production loading performance
 
+Historical measurements from the earlier performance pass. The current preload policy is documented in [console validation](console-validation.md): fonts load through CSS, and the portrait preload is scoped to Home in UI mode. The viewport directive was also removed after fixing the visual-only keyboard resize behavior. Lighthouse scores below have not been remeasured after these changes.
+
 Lighthouse 13.9.1; cold navigation to the home page with default mobile/desktop profiles, headless Chromium, and identical local static serving with gzip. Baseline is the production build captured before these changes, including Round 5. Final measurements ran without parallel browser tests. These are lab results, not measurements of the deployed Vercel site or real-user Core Web Vitals. Earlier mobile baseline runs scored 96–97; individual timings vary.
 
 | Profile | Performance | FCP | LCP | TBT | CLS |

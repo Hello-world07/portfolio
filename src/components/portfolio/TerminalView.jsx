@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { portfolio as p } from "../../data/portfolio";
 import { commands, completions, resolveCommand } from "../../lib/terminal";
@@ -47,6 +48,10 @@ function Output({ result, run }) {
         const number = p.projects.indexOf(project) + 1;
         return <li key={project.slug} value={number}><h3><button className="text-command" onClick={() => run(`open ${number}`)}>{project.name} <ArrowUpRight /></button></h3><p><Emphasis text={project.outcome} /></p><div className="tags">{project.tags.map(t => <span key={t}>{t}</span>)}</div></li>;
       })}</ol>;
+    case "open": {
+      const project = result.project;
+      return <div className="cli-case-summary"><h3>{project.name}</h3><p><Emphasis text={project.description} /></p><p><strong>Status:</strong> {project.status || p.projectCopy.factPending}{project.statusDetail && ` · ${project.statusDetail}`}</p><ul>{project.features.map(feature => <li key={feature.title}><strong>{feature.title}:</strong> {feature.description}</li>)}</ul><p><strong>Stack:</strong> {project.tags.join(" · ") || p.projectCopy.stackPending}</p><p><strong>Links:</strong> {!project.links.length && p.projectCopy.linksPending}{project.links.map(link => <a key={link.url} className="url-link" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</p><Link className="button secondary" to={`${project.url}?mode=ui`}>View case study <ArrowUpRight /></Link></div>;
+    }
     case "certificates":
       return <ol className="numbered-items">{(result.items || p.certificates).map(cert => {
         const number = p.certificates.indexOf(cert) + 1;
@@ -99,6 +104,7 @@ export default function TerminalView() {
   const inputRef = useRef(null);
   const terminalRef = useRef(null);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
+  const [keyboardInset, setKeyboardInset] = useState(0);
   const logRef = useRef(null);
   const draftRef = useRef("");
   const completionRef = useRef(null);
@@ -114,6 +120,10 @@ export default function TerminalView() {
       if (!focused) fullHeight = viewport.height;
       const open = focused && fullHeight - viewport.height > 120;
       setKeyboardOpen(open);
+      // With the default visual-only keyboard resize, the layout viewport stays
+      // tall. Reserve the obscured height so document scrolling is not clamped
+      // before the terminal prompt reaches the visible part of the screen.
+      setKeyboardInset(open ? Math.max(0, window.innerHeight - viewport.height) : 0);
       terminalRef.current?.style.setProperty(
         "--terminal-available-height",
         `${Math.max(150, viewport.height - 16)}px`,
@@ -195,7 +205,6 @@ export default function TerminalView() {
     if (result.type === "theme") setTheme(result.theme);
     if (result.type === "ui") changeMode("ui");
     if (result.type === "goto") visit(result.path, result.correction);
-    if (result.type === "open") visit(result.project.url, result.correction);
     inputRef.current?.focus({ preventScroll: true });
   }
   function key(e) {
@@ -236,7 +245,7 @@ export default function TerminalView() {
     }
   }
   return (
-    <section className="cli-view">
+    <section className="cli-view" style={{ "--keyboard-inset": `${keyboardInset}px` }}>
       <div className="cli-intro">
         <p className="eyebrow">
           <span className="status-dot" />

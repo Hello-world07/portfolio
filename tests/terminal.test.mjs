@@ -181,18 +181,18 @@ test("goto routes and project media inventory preserve the original content", ()
     );
   assert.equal(resolveCommand("goto missing").type, "message");
   assert.deepEqual(
-    portfolio.projects[0].gallery.map((i) => i.src),
+    portfolio.projects.find(project => project.slug === "expense-tracker").gallery.map((i) => i.src),
     ["/image5.png", "/image3.png", "/image4.png", "/image1.png", "/image2.png"],
   );
-  for (const image of portfolio.projects[0].gallery)
+  for (const image of portfolio.projects.find(project => project.slug === "expense-tracker").gallery)
     assert.ok(readFileSync(`public${image.src}`).length);
-  assert.ok(readFileSync(`public${portfolio.projects[0].video.src}`).length);
+  assert.ok(readFileSync(`public${portfolio.projects.find(project => project.slug === "expense-tracker").video.src}`).length);
   assert.equal(portfolio.certificates.filter((c) => c.image).length, 6);
   assert.deepEqual(
     portfolio.projects.map((project) => project.slug),
-    ["expense-tracker", "customer-analytics", "portfolio"],
+    ["fynara", "aranyam", "expense-tracker", "customer-analytics", "portfolio"],
   );
-  assert.equal(resolveCommand("open 4").type, "message");
+  assert.equal(resolveCommand("open 6").type, "message");
   assert.ok(portfolio.education.some((e) => e.degree === "SSC"));
   for (const project of portfolio.projects)
     assert.equal(project.url, `/projects/${project.slug}`);

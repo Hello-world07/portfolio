@@ -4,7 +4,7 @@ React + Vite + Tailwind CSS, with a shared CLI/UI shell and one portfolio conten
 
 ## Routes
 
-`/` is a short introduction with a photo and actions. `/about`, `/skills`, `/projects`, `/certificates`, and `/contact` each show their own content. The three current projects each have a `/projects/:slug` detail page. `/code` and the old project hash bookmarks redirect to the new pages.
+`/` is a short introduction with a photo and actions. `/about`, `/skills`, `/projects`, `/certificates`, and `/contact` each show their own content. The five projects—Fynara, Aranyam, Daily Expense Tracker, Customer Analytics and Portfolio Website—each have a `/projects/:slug` case-study page. `/code` and the old project hash bookmarks redirect to the new pages.
 
 Every page has navigation, an active-page indicator, the CLI/UI switch, and green/amber/light theme controls. Mobile navigation uses a hamburger menu containing theme controls, navigation links, and Resume; logo, menu button, and CLI/UI controls remain visible in the header. The first visit defaults to UI on every device; explicit `?mode=cli` or `?mode=ui` overrides the saved choice. Page navigation opens UI mode. Browser back/forward restores routes and modes; terminal history survives mode changes.
 
@@ -22,7 +22,7 @@ npm run build
 
 `help`, `about`, `whoami`, `neofetch`, `date`, `education`, `experience`, `skills`, `projects`, `open <name|number>`, `certificates`, `cert <name|number>`, `contact`, `socials`, `linkedin`, `github`, `twitter`, `instagram`, `email`, `website`, `resume`, `hire`, `theme <green|amber|light>`, `clear`, `ui`, `goto <page>`.
 
-`open` opens the same project detail route used by UI cards. `cert` shows the same certificate card and image viewer. Social commands show clickable profile URLs. Loose conversational phrases and aliases work. Unique fuzzy matches run with a “Showing results for” notice; ambiguous matches offer clickable choices. Partial names work (`open expense`, `cert oracle`). Unknown input always offers four command chips. `sudo hire pranith` is a small professional easter egg.
+`open` prints a project summary, features, stack, status and links, with a button to its UI case study. Partial names and typos work, including `open fyn`, `open fynra` and `open aranyma`. `cert` shows the same certificate card and image viewer. Social commands show clickable profile URLs. Loose conversational phrases and aliases work. Unique fuzzy matches run with a “Showing results for” notice; ambiguous matches offer clickable choices. Partial names work (`open expense`, `cert oracle`). Unknown input always offers four command chips. `sudo hire pranith` is a small professional easter egg.
 
 - Ghost suggestions preview completions. Tab completes commands and `open`, `cert`, `theme`, and `goto` arguments.
 - Ctrl+L clears output. Short reply animations can be skipped with any key or click and are disabled for reduced motion.
@@ -42,10 +42,14 @@ Responsive layouts are checked at 360, 390, 414, 768, 1024, and 1440px. Projects
 
 Focus rings use `:focus-visible` on controls only. Pointer navigation does not focus the main wrapper; keyboard navigation retains route focus and screen-reader continuity. Non-interactive containers never receive a focus outline.
 
+Round 6 case studies, image privacy checks and missing facts are recorded in [Round 6 validation](docs/round6-validation.md).
+
 Round 5 CLI inputs and validation results are recorded in [the validation table](docs/round5-validation.md).
 
 ## Loading performance
 
-Poppins is self-hosted unchanged in WOFF2 subsets (license in `public/fonts/OFL.txt`). The production build inlines the small shared stylesheet, preloads the matching responsive portrait and primary fonts, and loads CLI/secondary-page code on demand. Image variants in `public/images` are generated from the retained originals; `src/lib/image-assets.json` records dimensions and `srcset` candidates. Card/gallery images remain lazy-loaded, while the home portrait stays eager/high-priority. The original PNG favicon and SEO image URLs remain unchanged.
+Poppins is self-hosted unchanged in WOFF2 subsets (license in `public/fonts/OFL.txt`). The production build inlines the small shared stylesheet, preloads the matching responsive portrait only while the UI home is mounted, loads font weights on demand through CSS, and loads CLI/secondary-page code on demand. Image variants in `public/images` are generated from the retained originals; `src/lib/image-assets.json` records dimensions and `srcset` candidates. Card/gallery images remain lazy-loaded, while the home portrait stays eager/high-priority. The original PNG favicon and SEO image URLs remain unchanged.
+
+The viewport keeps `width=device-width`, `initial-scale=1.0` and `viewport-fit=cover`. Mobile CLI keyboard handling uses `visualViewport`, including temporary scroll space for the obscured portion of the layout, so `interactive-widget` is unnecessary. See [console validation](docs/console-validation.md) for route/mode checks.
 
 See [production performance verification](docs/performance-validation.md) for measured before/after results and limitations.

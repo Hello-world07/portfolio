@@ -1,0 +1,587 @@
+{
+  "checks": [
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [
+        {
+          "as": "image",
+          "href": "http://localhost:5173/images/profile-500.webp",
+          "type": "image/webp",
+          "crossOrigin": null
+        }
+      ],
+      "portraitRequests": [
+        "http://localhost:5173/images/profile-320.webp"
+      ],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/about",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/about",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/projects",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/contact",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/projects",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/certificates",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/contact",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 360,
+      "route": "/certificates",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [
+        {
+          "as": "image",
+          "href": "http://localhost:5173/images/profile-500.webp",
+          "type": "image/webp",
+          "crossOrigin": null
+        }
+      ],
+      "portraitRequests": [
+        "http://localhost:5173/images/profile-500.webp"
+      ],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/about",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/about",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/projects",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/contact",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/projects",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/contact",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/certificates",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 5173,
+      "width": 1440,
+      "route": "/certificates",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": []
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [
+        {
+          "as": "image",
+          "href": "http://localhost:4173/images/profile-500.webp",
+          "type": "image/webp",
+          "crossOrigin": null
+        }
+      ],
+      "portraitRequests": [
+        "http://localhost:4173/images/profile-320.webp"
+      ],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/about",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/projects",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/about",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/projects",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/certificates",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/certificates",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/contact",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 360,
+      "route": "/contact",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [
+        {
+          "as": "image",
+          "href": "http://localhost:4173/images/profile-500.webp",
+          "type": "image/webp",
+          "crossOrigin": null
+        }
+      ],
+      "portraitRequests": [
+        "http://localhost:4173/images/profile-500.webp"
+      ],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/about",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/about",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/projects",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/projects",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/contact",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/certificates",
+      "mode": "ui",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/contact",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    },
+    {
+      "port": 4173,
+      "width": 1440,
+      "route": "/certificates",
+      "mode": "cli",
+      "unusedPreloadWarnings": 0,
+      "viewportWarnings": 0,
+      "runtimeExceptions": [],
+      "preloads": [],
+      "portraitRequests": [],
+      "failedRequestPaths": [
+        "_vercel/insights/script.js",
+        "_vercel/speed-insights/script.js"
+      ]
+    }
+  ],
+  "keyboardSimulation": {
+    "inputTop": 332.96875,
+    "inputBottom": 380.96875,
+    "visibleHeight": 450,
+    "layoutHeight": 900,
+    "terminalHeight": 434
+  }
+}

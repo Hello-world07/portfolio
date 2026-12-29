@@ -93,13 +93,125 @@ export const portfolio = {
     },
   ],
   exploring: ["MongoDB", "Docker", "FastAPI", "Next.js"],
+  projectFilters: ["All", "Mobile App", "Web", "Automation", "Data"],
+  projectTodos: {
+    portfolio: ["TODO: Portfolio role", "TODO: Portfolio status", "TODO: Portfolio timeline / dates", "TODO: Portfolio problem statement and build / learning notes"],
+    fynara: ["TODO: Fynara tech stack", "TODO: Fynara demo / GitHub links", "TODO: Fynara role", "TODO: Fynara timeline / dates"],
+    aranyam: ["TODO: Aranyam website tech stack", "TODO: Aranyam timeline / dates", "TODO-CONFIRM: The restaurant later moved its website to this redesign."],
+    "expense-tracker": ["TODO: Expense Tracker role", "TODO: Expense Tracker status", "TODO: Expense Tracker timeline / dates", "TODO: Expense Tracker demo / repository links", "TODO: Expense Tracker problem statement and build / learning notes"],
+    "customer-analytics": ["TODO: Customer Analytics role", "TODO: Customer Analytics status", "TODO: Customer Analytics timeline / dates", "TODO: Customer Analytics screenshots", "TODO: Customer Analytics problem statement and build / learning notes"],
+  },
+  projectEmphasis: ["EMIs", "money lent and borrowed", "AI assistant", "recurring bills", "total debt", "PIN lock", "fingerprint or face unlock", "repayment progress", "six-month chart", "four-step", "payment reminders", "renewals", "voice input", "hide-amounts", "three branches", "broken links", "brand story", "searchable menu", "20 items", "gallery carousel", "opening hours", "chat", "fully responsive", "Android app", "real Android phone", "old website", "demo", "real-time order tracking", "admin panel"],
+  projectCopy: {
+    title: "Selected work",
+    intro: "Mobile apps, web experiences, automation and data projects.",
+    highlightsLabel: "Feature highlights",
+    statusPending: "Status to be added",
+    stackPending: "Tech stack to be added",
+    factPending: "To be added",
+    linksPending: "Links to be added",
+    screenshotsPending: "Screenshots to be added",
+    notesPending: "Build and learning notes to be added",
+    problemPending: "Problem statement to be added",
+  },
   projects: [
     {
-      slug: "expense-tracker",
+      slug: "fynara",
+      aliases: ["fynara app", "finance", "emi tracker"],
+      name: "Fynara: Personal Finance & EMI Tracker",
+      cardTitle: "Fynara",
+      category: "Mobile App",
+      type: "Personal project",
+      platform: "Android app",
+      status: "In active development",
+      statusDetail: "Tested on a real Android phone",
       featured: true,
+      frame: "phone",
+      description: "Tracks EMIs, money lent and borrowed, and subscriptions in one app, with an AI assistant for insights.",
+      outcome: "Tracks EMIs, money lent and borrowed, and subscriptions in one app, with an AI assistant for insights.",
+      problem: "EMIs, money given to friends and recurring bills live in different places, so it is hard to see total debt, what is due this week, or who still owes money.",
+      role: null, // TODO: Confirm role.
+      timeline: null, // TODO: Supply dates / timeline.
+      tags: [], // TODO: Supply tech stack; capability tags below are not technologies.
+      highlights: ["EMI tracking", "Money records", "Subscriptions", "AI insights"],
+      links: [], // TODO: Supply live demo / repository links.
+      url: "/projects/fynara",
+      features: [
+        { title: "PIN & biometric lock", description: "PIN lock with fingerprint or face unlock.", icon: "lock" },
+        { title: "Financial dashboard", description: "EMI debt, EMI-to-income ratio, repayment progress, five-week cash flow and total debt.", icon: "chart" },
+        { title: "EMI manager", description: "Personal, given-to-others and completed tabs, a six-month chart and due-today alerts.", icon: "calendar" },
+        { title: "Four-step EMI wizard", description: "Create a new EMI through a four-step guided flow.", icon: "steps" },
+        { title: "Money records", description: "Track money lent and borrowed per person, filter by status and send payment reminders.", icon: "wallet" },
+        { title: "Bills & subscriptions", description: "Track costs, renewals and subscription status, with saving insights.", icon: "repeat" },
+        { title: "Ask Fynara", description: "Ask what is due this week and see timelines and charts, with voice input.", icon: "sparkles" },
+        { title: "Privacy & appearance", description: "Light and dark mode with a hide-amounts privacy toggle.", icon: "eye" },
+      ],
+      built: ["Brought EMIs, money lent and borrowed, and subscriptions into one Android app.", "Added a dashboard with repayment progress, cash-flow and total-debt views.", "Added an AI assistant with timelines, charts and voice input.", "Tested the app on a real Android phone."],
+      gallery: [
+        { src: new URL("../assets/projects/fynara/home.webp", import.meta.url).href, width: 405, height: 900, label: "Home — debt and cash-flow dashboard", alt: "Fynara dashboard with EMI totals, repayment progress and five-week cash flow; personal names blurred." },
+        { src: new URL("../assets/projects/fynara/emis.webp", import.meta.url).href, width: 405, height: 900, label: "EMIs — schedules and repayment chart", alt: "Fynara EMI manager with pay and receive totals, due alerts and a six-month chart; personal names blurred." },
+        { src: new URL("../assets/projects/fynara/money.webp", import.meta.url).href, width: 405, height: 900, label: "Money — records and payment reminders", alt: "Fynara money records with status filters, outstanding amounts and reminder buttons; personal names blurred." },
+        { src: new URL("../assets/projects/fynara/bills.webp", import.meta.url).href, width: 405, height: 900, label: "Bills — subscriptions and renewal tracking", alt: "Fynara bills dashboard showing monthly cost, renewal dates, subscription status and saving insights." },
+        { src: new URL("../assets/projects/fynara/ask-ai.webp", import.meta.url).href, width: 405, height: 900, label: "Ask Fynara — AI insights and charts", alt: "Ask Fynara AI chat with a due-date timeline, chart, follow-up prompts and voice input; personal names blurred." },
+        { src: new URL("../assets/projects/fynara/actions.webp", import.meta.url).href, width: 405, height: 900, label: "Actions — subscription management", alt: "Fynara subscription action sheet with add, pause, edit, delete, calculator and settings options." },
+        { src: new URL("../assets/projects/fynara/new-emi.webp", import.meta.url).href, width: 405, height: 900, label: "New EMI — four-step wizard", alt: "Fynara new EMI wizard with agreement, schedule, financing and review steps; personal names blurred." },
+      ],
+    },
+    {
+      slug: "aranyam",
+      aliases: ["aranyam restaurant", "restaurant redesign"],
+      name: "Aranyam: Restaurant Website Redesign",
+      cardTitle: "Aranyam",
+      category: "Web",
+      type: "Independent redesign",
+      status: "Live demo",
+      frame: "browser",
+      description: "Redesigned the website of Aranyam, a jungle-theme restaurant brand with three branches in Telangana (Warangal, Hyderabad, Karimnagar), and prepared a catering/delivery app proposal.",
+      outcome: "A restaurant website redesign with a searchable menu, gallery and branch details.",
+      problem: "The existing website looked unprofessional, was not responsive on mobile, had little information, broken links, and images that did not load properly.",
+      role: "Design & development",
+      timeline: null, // TODO: Supply dates / timeline.
+      tags: [], // TODO: Supply the WEBSITE stack. Proposal technologies are separate.
+      highlights: ["Responsive design", "Searchable menu", "Gallery", "Branch details"],
+      url: "/projects/aranyam",
+      links: [{ label: "Live demo", url: "https://project1-aranyam.vercel.app" }],
+      // TODO-CONFIRM: Hidden until explicitly confirmed by the user.
+      unconfirmedOutcome: { confirmed: false, text: "The restaurant later moved its website to this redesign." },
+      features: [
+        { title: "Cinematic hero", description: "A dark green and gold visual identity with serif typography.", icon: "layout" },
+        { title: "Brand story", description: "Introduces the brand and its three Telangana locations.", icon: "book" },
+        { title: "Searchable menu", description: "Search 20 items with veg/non-veg filters and category tabs.", icon: "search" },
+        { title: "Gallery carousel", description: "Browse restaurant interiors and dining spaces.", icon: "image" },
+        { title: "Branch contact details", description: "Find branch information and opening hours.", icon: "pin" },
+        { title: "Chat button", description: "A chat entry point on the website.", icon: "chat" },
+        { title: "Responsive layout", description: "Rebuilt for mobile and desktop, with broken links and images fixed.", icon: "layout" },
+      ],
+      built: ["Redesigned and rebuilt the site using the old website as a content reference.", "Fixed broken links and images and made the layout fully responsive.", "Added a brand story, searchable menu, gallery and branch contact details.", "Deployed a demo and shared it with the restaurant."],
+      proposal: {
+        title: "Catering & food-ordering app proposal",
+        description: "Prepared a proposal for a catering and food-ordering mobile app with real-time order tracking and an admin panel.",
+        status: "Proposal submitted, not taken forward (budget)",
+        tags: ["React Native", "Node.js", "Supabase", "Firebase Auth", "Razorpay"],
+      },
+      gallery: [
+        { src: new URL("../assets/projects/aranyam/home.webp", import.meta.url).href, width: 1600, height: 914, label: "Home — cinematic restaurant hero", alt: "Aranyam homepage with a restaurant interior, gold title and menu navigation." },
+        { src: new URL("../assets/projects/aranyam/about.webp", import.meta.url).href, width: 1600, height: 914, label: "About — brand story and locations", alt: "Aranyam brand story beside an entrance photograph and three branch locations." },
+        { src: new URL("../assets/projects/aranyam/menu.webp", import.meta.url).href, width: 1600, height: 914, label: "Menu — search and category filters", alt: "Aranyam searchable menu with veg and non-veg filters, category tabs and food cards." },
+        { src: new URL("../assets/projects/aranyam/gallery.webp", import.meta.url).href, width: 1600, height: 914, label: "Gallery — restaurant interiors", alt: "Aranyam gallery carousel showing restaurant entrances, interiors and dining spaces." },
+        { src: new URL("../assets/projects/aranyam/contact.webp", import.meta.url).href, width: 1600, height: 914, label: "Contact — branches and opening hours", alt: "Aranyam contact page with opening hours and Warangal, Hyderabad and Karimnagar branch cards." },
+      ],
+    },
+    {
+      slug: "expense-tracker",
+      featured: false,
       aliases: ["expense", "tracker", "daily expense tracker"],
       name: "Daily Expense Tracker",
       category: "Automation",
+      type: "Automation",
+      status: null, // TODO: Confirm status.
+      role: null, // TODO: Confirm role.
+      timeline: null, // TODO: Supply dates.
+      filter: "Automation",
       description:
         "A fully automated personal finance pipeline — text an expense to a Telegram bot, watch it appear in Google Sheets instantly, and receive a clean daily email summary every morning. Built on Make.com's free tier with zero code written.",
       tags: [
@@ -196,6 +308,11 @@ export const portfolio = {
       ],
       name: "Customer Segmentation & Review Sentiment",
       category: "Data analytics",
+      type: "Analytics",
+      status: null, // TODO: Confirm status.
+      role: null, // TODO: Confirm role.
+      timeline: null, // TODO: Supply dates.
+      filter: "Data",
       description:
         "Analyzes customer segments and review sentiments to uncover actionable business insights, from raw data to clear visual dashboards.",
       tags: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "NLP"],
@@ -233,13 +350,19 @@ export const portfolio = {
       gallery: [],
       cardTitle: "Customer Analytics",
       outcome: "Segments customers and analyzes review sentiment.",
-      glyph: "{ data }",
+      glyph: "",
     },
     {
       slug: "portfolio",
       aliases: ["website", "portfolio website"],
       name: "Portfolio Website",
       category: "Web development",
+      type: "Web development",
+      filter: "Web",
+      frame: "browser",
+      role: null, // TODO: Confirm role.
+      status: null, // TODO: Confirm status.
+      timeline: null, // TODO: Supply dates / timeline.
       description:
         "A responsive portfolio built with React, Vite, and Tailwind CSS, with automated email handling and a custom domain on Vercel.",
       tags: ["React", "Vite", "Tailwind CSS", "Node.js", "Vercel"],
@@ -260,7 +383,16 @@ export const portfolio = {
           url: "https://www.pranithkonda.online/",
         },
       ],
-      gallery: [],
+      gallery: [
+        { src: new URL("../assets/projects/portfolio/home.webp", import.meta.url).href, width: 1600, height: 886, label: "Home — UI introduction", alt: "Portfolio homepage with profile portrait, introduction, project and contact links, and CLI/UI mode controls." },
+        { src: new URL("../assets/projects/portfolio/cli.webp", import.meta.url).href, width: 1600, height: 923, label: "CLI — interactive terminal", alt: "Portfolio CLI view with welcome text, theme controls and command shortcuts." },
+        { src: new URL("../assets/projects/portfolio/skills.webp", import.meta.url).href, width: 1600, height: 929, label: "Skills — tools and technologies", alt: "Portfolio skills page grouping programming languages, frontend, backend, mobile, cloud and development practices." },
+        { src: new URL("../assets/projects/portfolio/projects-featured.webp", import.meta.url).href, width: 1600, height: 918, label: "Projects — filters and featured work", alt: "Portfolio Projects page with category filters, five-project count and the featured Fynara card." },
+        { src: new URL("../assets/projects/portfolio/projects-grid.webp", import.meta.url).href, width: 1600, height: 898, label: "Projects — case-study cards", alt: "Portfolio project grid showing Aranyam and Daily Expense Tracker with summaries, tags and case-study links." },
+        { src: new URL("../assets/projects/portfolio/certificates.webp", import.meta.url).href, width: 1600, height: 927, label: "Certificates — credentials and filters", alt: "Portfolio certificate gallery with issuer filters, Oracle credentials and an Android developer internship certificate." },
+        { src: new URL("../assets/projects/portfolio/certificates-more.webp", import.meta.url).href, width: 1600, height: 920, label: "Certificates — additional credentials", alt: "Portfolio gallery showing CineHack, Meta Python and Tribe Codeathon certificates plus a resume link for VJ Hackathon." },
+        { src: new URL("../assets/projects/portfolio/contact.webp", import.meta.url).href, width: 1600, height: 1046, label: "Contact — social links and message form", alt: "Portfolio contact page with public social links, resume download and name, email and message fields." },
+      ],
       cardTitle: "Portfolio Website",
       outcome: "A responsive portfolio with automated contact emails.",
       glyph: "</>",

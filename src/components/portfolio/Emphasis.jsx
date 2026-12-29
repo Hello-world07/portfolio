@@ -1,10 +1,10 @@
 import { portfolio } from "../../data/portfolio";
 
 // Select at most three non-overlapping phrases. Text remains plain React content.
-export default function Emphasis({ text }) {
+export default function Emphasis({ text, terms = portfolio.emphasis }) {
   const value = String(text);
   const lower = value.toLowerCase();
-  const matches = portfolio.emphasis
+  const matches = terms
     .map((phrase) => ({ phrase, start: lower.indexOf(phrase.toLowerCase()) }))
     .filter((match) => match.start >= 0)
     .sort((a, b) => a.start - b.start || b.phrase.length - a.phrase.length);
