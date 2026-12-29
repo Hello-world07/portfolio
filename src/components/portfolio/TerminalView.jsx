@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { DemoAccess } from "./Common";
 import { portfolio as p } from "../../data/portfolio";
 import { commands, completions, resolveCommand } from "../../lib/terminal";
 import { usePortfolio } from "./context";
@@ -50,7 +51,7 @@ function Output({ result, run }) {
       })}</ol>;
     case "open": {
       const project = result.project;
-      return <div className="cli-case-summary"><h3>{project.name}</h3><p><Emphasis text={project.description} /></p><p><strong>Status:</strong> {project.status || p.projectCopy.factPending}{project.statusDetail && ` · ${project.statusDetail}`}</p><ul>{project.features.map(feature => <li key={feature.title}><strong>{feature.title}:</strong> {feature.description}</li>)}</ul><p><strong>Stack:</strong> {project.tags.join(" · ") || p.projectCopy.stackPending}</p><p><strong>Links:</strong> {!project.links.length && p.projectCopy.linksPending}{project.links.map(link => <a key={link.url} className="url-link" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</p><Link className="button secondary" to={`${project.url}?mode=ui`}>View case study <ArrowUpRight /></Link></div>;
+      return <div className="cli-case-summary"><h3>{project.name}</h3><p><Emphasis text={project.description} /></p><p><strong>Status:</strong> {project.status || p.projectCopy.factPending}{project.statusDetail && ` · ${project.statusDetail}`}</p><ul>{project.features.map(feature => <li key={feature.title}><strong>{feature.title}:</strong> {feature.description}</li>)}</ul><p><strong>Stack:</strong> {project.tags.join(" · ") || p.projectCopy.stackPending}</p><p><strong>Links:</strong> {!project.links.length && p.projectCopy.linksPending}{project.links.map(link => <Fragment key={link.url}><a className="url-link" href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a><DemoAccess link={link} /></Fragment>)}</p><Link className="button secondary" to={`${project.url}?mode=ui`}>View case study <ArrowUpRight /></Link></div>;
     }
     case "certificates":
       return <ol className="numbered-items">{(result.items || p.certificates).map(cert => {

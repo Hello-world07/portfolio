@@ -117,3 +117,7 @@
 }
 .case-card h2 a { display: inline-flex; align-items: center; min-height: 44px; }
 .projects-page button, .project-page button { min-width: 44px; min-height: 44px; }
+
+.demo-access { display: block; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.case-heading .actions > .demo-access { flex-basis: 100%; }
+.demo-access code { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; user-select: all; }

@@ -174,7 +174,7 @@ export const portfolio = {
       tags: [], // TODO: Supply the WEBSITE stack. Proposal technologies are separate.
       highlights: ["Responsive design", "Searchable menu", "Gallery", "Branch details"],
       url: "/projects/aranyam",
-      links: [{ label: "Live demo", url: "https://project1-aranyam.vercel.app" }],
+      links: [{ label: "Live demo", url: "https://project1-aranyam.vercel.app", password: "aranyam2025" }],
       // TODO-CONFIRM: Hidden until explicitly confirmed by the user.
       unconfirmedOutcome: { confirmed: false, text: "The restaurant later moved its website to this redesign." },
       features: [

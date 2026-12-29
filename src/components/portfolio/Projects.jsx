@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { portfolio as p } from "../../data/portfolio";
 import { usePortfolio } from "./context";
-import { PageTitle } from "./Common";
+import { DemoAccess, PageTitle } from "./Common";
 import { ArrowUpRight, Download } from "./icons";
 import ResponsiveImage from "./ResponsiveImage";
 import BaseEmphasis from "./Emphasis";
@@ -42,7 +42,7 @@ function Stack({ project, compact = false }) {
   return project.tags.length ? <Tags items={project.tags} /> : <div className="stack-pending">{compact && <><p className="highlights-label">{p.projectCopy.highlightsLabel}</p><Tags items={project.highlights || []} /></>}<p className="muted">{p.projectCopy.stackPending}</p></div>;
 }
 function ExternalLinks({ project }) {
-  return project.links.map(link => <a key={link.url} className="button secondary" href={link.url} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight /></a>);
+  return project.links.map(link => <Fragment key={link.url}><a className="button secondary" href={link.url} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight /></a><DemoAccess link={link} /></Fragment>);
 }
 function ScreenshotFrame({ image, frame, loading = "lazy" }) {
   return <div className={`screenshot-frame ${frame === "phone" ? "phone-frame" : "browser-frame"}`}>
@@ -138,7 +138,7 @@ export function CaseGallery({ project }) {
   </div>;
 }
 function AtAGlance({ project }) {
-  return <aside className="panel case-glance"><h2>At a glance</h2><dl>{[["Role", project.role], ["Type", project.type], ["Status", project.status], ["Timeline", project.timeline], ["Stack", project.tags.join(" · ")]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || p.projectCopy.factPending}</dd></div>)}<div><dt>Links</dt><dd>{project.links.length ? project.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>) : p.projectCopy.linksPending}</dd></div></dl>{project.statusDetail && <p className="case-note">{project.statusDetail}</p>}</aside>;
+  return <aside className="panel case-glance"><h2>At a glance</h2><dl>{[["Role", project.role], ["Type", project.type], ["Status", project.status], ["Timeline", project.timeline], ["Stack", project.tags.join(" · ")]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || p.projectCopy.factPending}</dd></div>)}<div><dt>Links</dt><dd>{project.links.length ? project.links.map(link => <Fragment key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a><DemoAccess link={link} /></Fragment>) : p.projectCopy.linksPending}</dd></div></dl>{project.statusDetail && <p className="case-note">{project.statusDetail}</p>}</aside>;
 }
 export function ProjectDetail({ project }) {
   return <article className="case-study">

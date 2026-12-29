@@ -40,3 +40,8 @@ export function PageTitle({ label, title, children }) {
     </div>
   );
 }
+
+export function DemoAccess({ link }) {
+  if (!link.password) return null;
+  return <span className="demo-access">Demo password: <code>{link.password}</code></span>;
+}
